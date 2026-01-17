@@ -1,0 +1,178 @@
+:root {
+    --bg: #0b1220;
+    --panel: #0f1b33;
+    --card: #111f3d;
+    --text: #eaf0ff;
+    --muted: #a9b7d6;
+    --border: rgba(255, 255, 255, 0.08);
+    --primary: #5b8cff;
+    --primary2: #7aa7ff;
+    --danger: #ff5b6e;
+    --ok: #2ee59d;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family:
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        Segoe UI,
+        Roboto,
+        Helvetica,
+        Arial,
+        "Apple Color Emoji",
+        "Segoe UI Emoji";
+    background: radial-gradient(
+        1200px 600px at 20% 0%,
+        #1a2b55 0%,
+        var(--bg) 60%
+    );
+    color: var(--text);
+}
+
+a {
+    color: var(--primary2);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: min(980px, 100%);
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(15, 27, 51, 0.65);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin-right: auto;
+}
+
+.badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(91, 140, 255, 0.18);
+    border: 1px solid rgba(91, 140, 255, 0.35);
+    color: var(--primary2);
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+@media (min-width: 840px) {
+    .grid-2 {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: start;
+    }
+}
+
+hr.sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+}
+
+.small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    flex-wrap: wrap; /* allows wrapping on small screens */
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.badge {
+    margin-left: 10px;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 14px; /* ✅ spacing between nav links */
+    flex-wrap: wrap;
+}
+
+.navlink {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    opacity: 0.9;
+}
+
+.navlink:hover {
+    opacity: 1;
+}
+
+.navlink.active {
+    font-weight: 600;
+}
+
+.small {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+/* Optional: for the separator you already use */
+.sep {
+    margin: 12px 0 18px;
+    opacity: 0.3;
+}
+
+/* Optional: make nav stack on small screens nicely */
+@media (max-width: 700px) {
+    .nav {
+        gap: 10px;
+    }
+    .brand {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
